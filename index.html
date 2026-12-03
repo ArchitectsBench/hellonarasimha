@@ -331,6 +331,7 @@ a{color:inherit}
 .panel p{font-size:13.5px;color:var(--ink-dim)}
 .panel p b{color:var(--ink)}
 .chart{width:100%;height:auto;display:block}
+.chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
 .chart text{font-family:var(--body);font-size:11px;fill:var(--ink-dim)}
 .keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-dim)}
 .keys span{display:inline-flex;align-items:center;gap:6px}
@@ -398,7 +399,7 @@ a{color:inherit}
 .ck-id span{font-size:12px;font-weight:600;letter-spacing:.6px;color:var(--ck-ok)}
 .ck-id span.bad{color:var(--ck-bad)}
 .ck-cell{display:flex;flex-direction:column;gap:2px}
-.ck-cell span{font-size:10.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--ck-dim)}
+.ck-cell span{font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--ck-dim)}
 .ck-cell b{font-size:14px;font-variant-numeric:tabular-nums}
 .ck-tag{display:inline-flex;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--ck-dim);border:1px solid var(--ck-line)}
 .ck-tag.lock{color:var(--ck-warn);border-color:var(--ck-warn)}
@@ -428,7 +429,7 @@ a{color:inherit}
 .ck-seg button[aria-pressed="true"]{background:var(--ck-accent);border-color:var(--ck-accent);color:var(--ck-bg)}
 .ck-log{display:flex;flex-direction:column;gap:8px;font-size:13px}
 .ck-log li{padding-left:12px;border-left:2px solid var(--ck-line);color:var(--ck-fg)}
-.ck-log li span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--ck-dim)}
+.ck-log li span{display:block;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--ck-dim)}
 .ck-log li.safe{border-left-color:var(--ck-warn)}
 .ck-log li.cyc{border-left-color:var(--ck-accent)}
 .ck-log li.feed{border-left-color:var(--ck-bad)}
@@ -473,11 +474,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   .track-inner{padding-block:30px 10px}
   .track-line,.track-fill{top:51px}
   .glyph{width:42px;height:42px;border-radius:12px}
-  .station{font-size:10.5px;gap:6px}
+  .station{font-size:11px;gap:6px}
   .capsule{top:8px;padding:0;width:12px;height:12px;font-size:0;box-shadow:0 0 16px rgba(255,255,255,.6)}
   .step{scroll-margin-top:calc(var(--nav-h) + 150px)}
   .span-row{grid-template-columns:92px minmax(0,1fr)}
-  .nav-links a:not(.talk){padding-inline:10px}
+  .nav-links a:not(.talk){display:none}
+  .chart-scroll .chart{min-width:560px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1523,6 +1525,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
       figs.forEach(function (f) { io.observe(f); });
     }
   })();
+
+  /* charts scroll sideways inside their panel on phones, so labels stay readable */
+  Array.prototype.forEach.call(document.querySelectorAll('svg.chart'), function (c) {
+    var d = document.createElement('div'); d.className = 'chart-scroll'; d.tabIndex = 0;
+    d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Chart, scrolls sideways on small screens');
+    c.parentNode.insertBefore(d, c); d.appendChild(c);
+  });
 
   /* ---------- design desk: tabs and redrawn mockups (sample data only) ---------- */
   (function () {
